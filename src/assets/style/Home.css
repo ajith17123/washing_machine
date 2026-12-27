@@ -1,0 +1,440 @@
+/* ===================== Fonts ===================== */
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap");
+
+/* ===================== Preview shell (dark IDE-style card) ===================== */
+.wm-preview {
+  --wm-bg: #11F2C2;
+  --wm-surface: #0ea685;
+  --wm-border: transparent;
+  --wm-accent: #1e293b;
+  --wm-accent-soft: rgba(30, 41, 59, 0.1);
+  --wm-text: #1e293b;
+  --wm-text-dim: #334155;
+
+  width: 100%;
+  min-height: 560px;
+  background: #11F2C2;
+  border: none;
+  border-radius: 0;
+  overflow: hidden;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--wm-text);
+  box-shadow: none;
+}
+
+.wm-preview__chrome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  background: rgba(30, 41, 59, 0.05);
+  border-bottom: 1px solid rgba(30, 41, 59, 0.08);
+}
+
+.wm-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.wm-dot--red { background: #ff5f56; }
+.wm-dot--yellow { background: #ffbd2e; }
+.wm-dot--green { background: #27c93f; }
+
+.wm-preview__title {
+  margin-left: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--wm-text-dim);
+}
+
+.wm-preview__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 48px 24px 40px;
+}
+
+/* ===================== Washing machine ===================== */
+.wm-machine {
+  --wm-width: 260px;
+  --wm-height: 320px;
+  --wm-body: #7E8F7C;
+
+  position: relative;
+  width: var(--wm-width);
+  height: var(--wm-height);
+  transform-origin: 50% 120%;
+}
+
+/* Wobble / vibration effect — only while running */
+.wm-machine--running {
+  animation: wm-shake 0.42s ease-in-out infinite;
+}
+
+.wm-machine--fast {
+  animation-duration: 0.16s;
+}
+
+@keyframes wm-shake {
+  0% { transform: rotate(0deg) translateX(0); }
+  20% { transform: rotate(-0.6deg) translateX(-1.5px); }
+  40% { transform: rotate(0.5deg) translateX(1.5px); }
+  60% { transform: rotate(-0.4deg) translateX(-1px); }
+  80% { transform: rotate(0.6deg) translateX(1px); }
+  100% { transform: rotate(0deg) translateX(0); }
+}
+
+.wm-machine__body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--wm-body);
+  border-radius: 36px;
+  box-shadow:
+    inset 0 2px 2px rgba(255, 255, 255, 0.3),
+    inset 0 -4px 10px rgba(0, 0, 0, 0.15),
+    0 20px 40px -14px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  box-sizing: border-box;
+}
+
+/* ---------- Control panel ---------- */
+.wm-machine__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 6px 12px;
+}
+
+.wm-machine__brand {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #5c6478;
+}
+
+.wm-machine__display {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #10141c;
+  border-radius: 8px;
+  padding: 8px 10px;
+  box-shadow: inset 0 0 0 1px #262d3b, inset 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.wm-machine__display-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--wm-accent);
+  text-shadow: 0 0 8px var(--wm-accent-soft);
+}
+
+.wm-machine__display-time {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e6e9ef;
+}
+
+.wm-machine__dial-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.wm-machine__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 1;
+}
+
+.wm-machine__step-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #c3c9d4;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.15);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wm-machine__step--done .wm-machine__step-dot {
+  background: #8fa6ff;
+}
+
+.wm-machine__step--active .wm-machine__step-dot {
+  background: var(--wm-accent);
+  box-shadow: 0 0 0 4px var(--wm-accent-soft);
+}
+
+.wm-machine__step-label {
+  font-size: 9px;
+  color: #6b7387;
+  letter-spacing: 0.4px;
+}
+
+.wm-machine__step--active .wm-machine__step-label {
+  color: #33405e;
+  font-weight: 600;
+}
+
+/* ---------- Door + drum ---------- */
+.wm-machine__door-frame {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wm-machine__door {
+  position: relative;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #f4f6f9 0%, #c7cedb 55%, #9aa4b8 100%);
+  box-shadow:
+    0 10px 20px -6px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 6px #e3e7ee,
+    inset 0 0 0 8px #b9c1d1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-16px);
+}
+
+.wm-machine__door-ring {
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 3px 10px rgba(0, 0, 0, 0.35),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
+.wm-machine__glass {
+  position: relative;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, #2c3a52 0%, #0e1420 70%, #060a10 100%);
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.8);
+}
+
+.wm-machine__glass-shine {
+  position: absolute;
+  top: 6%;
+  left: 14%;
+  width: 46%;
+  height: 22%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0));
+  border-radius: 50%;
+  transform: rotate(-18deg);
+  pointer-events: none;
+}
+
+.wm-machine__drum {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+/* High-speed spinning drum */
+.wm-machine--running .wm-machine__drum {
+  animation: wm-spin 2.2s linear infinite;
+}
+
+.wm-machine--fast .wm-machine__drum {
+  animation-duration: 0.9s;
+}
+
+@keyframes wm-spin {
+  0%   { transform: rotate(0deg); }
+  50%  { transform: rotate(360deg); }
+  75%  { transform: rotate(750deg); }
+  100% { transform: rotate(1800deg); }
+}
+
+.wm-machine__cloth {
+  position: absolute;
+  border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+  opacity: 0.92;
+}
+
+.wm-machine__cloth--1 {
+  width: 44px;
+  height: 34px;
+  top: 18%;
+  left: 12%;
+  background: #ff8a65;
+}
+
+.wm-machine__cloth--2 {
+  width: 36px;
+  height: 40px;
+  bottom: 14%;
+  right: 14%;
+  background: #5b8cff;
+}
+
+.wm-machine__cloth--3 {
+  width: 30px;
+  height: 26px;
+  top: 42%;
+  right: 10%;
+  background: #ffd166;
+}
+
+.wm-machine__cloth--4 {
+  width: 26px;
+  height: 30px;
+  bottom: 18%;
+  left: 22%;
+  background: #6ee7b7;
+}
+
+.wm-machine__handle {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 34px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #c9d0dd, #8891a3);
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* ---------- Feet ---------- */
+.wm-machine__feet {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 18px;
+}
+
+.wm-machine__feet span {
+  width: 14px;
+  height: 6px;
+  border-radius: 0 0 6px 6px;
+  background: #8891a3;
+}
+
+.wm-machine__shadow {
+  position: absolute;
+  bottom: -14px;
+  left: 8%;
+  width: 84%;
+  height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0));
+  filter: blur(2px);
+}
+
+/* ===================== Controls below the machine ===================== */
+.wm-controls {
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wm-progress__track {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #1c2330;
+  overflow: hidden;
+}
+
+.wm-progress__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5b8cff, #8fa6ff);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.wm-progress__label {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--wm-text-dim);
+  font-family: "JetBrains Mono", monospace;
+  text-align: center;
+}
+
+.wm-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.wm-btn {
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+}
+
+.wm-btn:active {
+  transform: scale(0.96);
+}
+
+.wm-btn--primary {
+  background: #1e293b;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(30, 41, 59, 0.15);
+}
+
+.wm-btn--primary:hover {
+  background: #0f172a;
+}
+
+.wm-btn--primary.wm-btn--stop {
+  background: #e11d48;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2);
+}
+
+.wm-btn--primary.wm-btn--stop:hover {
+  background: #be123c;
+}
+
+.wm-btn--ghost {
+  background: transparent;
+  color: var(--wm-text-dim);
+  border-color: rgba(30, 41, 59, 0.3);
+}
+
+.wm-btn--ghost:hover {
+  color: var(--wm-text);
+  border-color: #1e293b;
+  background: rgba(30, 41, 59, 0.05);
+}
+
+.wm-machine__svg-panel {
+  width: 100%;
+  height: 52px;
+  margin-bottom: 12px;
+}
+
+/* ===================== Reduced motion ===================== */
+@media (prefers-reduced-motion: reduce) {
+  .wm-machine--running,
+  .wm-machine--running .wm-machine__drum {
+    animation: none !important;
+  }
+}
